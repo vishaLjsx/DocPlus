@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/config"
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +10,6 @@ function MyAppointments() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://docplus-backend-ruby.vercel.app";
 
   const fetchAppointments = async () => {
     try {

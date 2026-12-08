@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/config"
 import { createContext, useState, useEffect } from "react";
 import axios from "axios";
 
@@ -12,7 +13,7 @@ const AppContextProvider = ({ children }) => {
   useEffect(() => {
     const fetchDoctors = async () => {
       try {
-        const response = await axios.get(`https://docplus-backend-ruby.vercel.app/api/doctors`);
+        const response = await axios.get(`${API_BASE_URL}/api/doctors`);
         console.log("Doctors API Response:", response.data);
         // Ensure response.data is an array
         const data = Array.isArray(response.data) ? response.data : [];

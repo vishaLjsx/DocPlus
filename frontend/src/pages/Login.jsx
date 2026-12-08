@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/config"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
@@ -24,7 +25,7 @@ function Login() {
     setError("")
 
     try {
-      const response = await axios.post(`https://docplus-backend-ruby.vercel.app/api/auth/login`, formData)
+      const response = await axios.post(`${API_BASE_URL}/api/auth/login`, formData)
       console.log("Login API Response:", response.data)
 
       // Store token and user data

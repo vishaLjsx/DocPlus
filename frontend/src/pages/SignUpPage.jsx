@@ -1,5 +1,6 @@
 "use client"
 
+import { API_BASE_URL } from "@/config"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import axios from "axios"
@@ -14,7 +15,6 @@ function SignUpPage() {
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || `https://docplus-backend-ruby.vercel.app`
 
   const handleChange = (e) => {
     setFormData({
@@ -56,7 +56,7 @@ function SignUpPage() {
 
     try {
       console.log("Registering user with data:", formData)
-      const response = await axios.post(`https://docplus-backend-ruby.vercel.app/api/auth/register`, {
+      const response = await axios.post(`${API_BASE_URL}/api/auth/register`, {
         name: formData.name,
         email: formData.email,
         password: formData.password,

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/config"
 import { useState, useEffect } from "react";
 import { assets } from "@/assets/assets_frontend/assets";
 import axios from "axios";
@@ -20,7 +21,6 @@ function Profile() {
   const [successMessage, setSuccessMessage] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const navigate = useNavigate();
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://docplus-backend-ruby.vercel.app";
 
   useEffect(() => {
     const token = localStorage.getItem("token");
