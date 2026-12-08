@@ -31,6 +31,10 @@ const appointmentSchema = new mongoose.Schema({
     enum: ['pending', 'paid', 'cancelled'],
     default: 'pending',
   },
+  // Razorpay order created for this appointment
+  orderId: {
+    type: String,
+  },
   paymentId: {
     type: String,
   },

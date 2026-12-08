@@ -71,12 +71,24 @@ router.post("/create-order", auth, async (req, res) => {
       receipt: `appointment_${appointmentId}`,
     }
 
-    const order = await razorpay.orders.create(options)
+    // Each appointment has one order, so a payment can be matched to it later.
+    let orderId = appointment.orderId
+    if (!orderId) {
+      const order = await razorpay.orders.create(options)
+
+      // If another request saved an order first, use that one.
+      const saved = await Appointment.findOneAndUpdate(
+        { _id: appointment._id, orderId: { $exists: false } },
+        { $set: { orderId: order.id } },
+        { new: true },
+      )
+      orderId = saved ? saved.orderId : (await Appointment.findById(appointment._id)).orderId
+    }
 
     res.json({
-      orderId: order.id,
-      amount: order.amount,
-      currency: order.currency,
+      orderId,
+      amount: options.amount,
+      currency: options.currency,
       key: process.env.RAZORPAY_KEY_ID || "your_razorpay_key_id",
     })
   } catch (error) {
@@ -90,6 +102,22 @@ router.post("/verify-payment", auth, async (req, res) => {
   try {
     const { razorpay_payment_id, razorpay_order_id, razorpay_signature, appointmentId } = req.body
 
+    const appointment = await Appointment.findById(appointmentId)
+    if (!appointment) {
+      return res.status(404).json({ message: "Appointment not found" })
+    }
+
+    // Verify ownership
+    const patient = await Patient.findOne({ user: req.user._id })
+    if (!patient || !appointment.patientId.equals(patient._id)) {
+      return res.status(403).json({ message: "Not authorized" })
+    }
+
+    // The payment must be for this appointment's own order
+    if (!appointment.orderId || appointment.orderId !== razorpay_order_id) {
+      return res.status(400).json({ message: "Payment does not match this appointment" })
+    }
+
     // Verify signature
     const body = razorpay_order_id + "|" + razorpay_payment_id
     const expectedSignature = crypto
@@ -101,15 +129,19 @@ router.post("/verify-payment", auth, async (req, res) => {
       return res.status(400).json({ message: "Invalid payment signature" })
     }
 
-    // Update appointment
-    const appointment = await Appointment.findById(appointmentId)
-    if (!appointment) {
-      return res.status(404).json({ message: "Appointment not found" })
+    // The same confirmation may arrive twice
+    if (appointment.status === "paid" && appointment.paymentId === razorpay_payment_id) {
+      return res.json({ message: "Payment verified successfully" })
     }
 
-    appointment.status = "paid"
-    appointment.paymentId = razorpay_payment_id
-    await appointment.save()
+    // Only a pending appointment can become paid
+    const updated = await Appointment.findOneAndUpdate(
+      { _id: appointment._id, status: "pending" },
+      { $set: { status: "paid", paymentId: razorpay_payment_id } },
+    )
+    if (!updated) {
+      return res.status(400).json({ message: "Appointment is not in pending status" })
+    }
 
     res.json({ message: "Payment verified successfully" })
   } catch (error) {

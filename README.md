@@ -7,6 +7,7 @@ Based on [vinit-solanki/DocPlus](https://github.com/vinit-solanki/DocPlus). The 
 ## What I changed
 
 - **Protected patient data:** any logged-in user could list every appointment or open one by its ID. Both routes now return only the patient's own appointments.
+- **Secured payments:** each appointment is now tied to its own Razorpay order, so a payment can't be reused for another appointment or confirmed by another patient.
 - **Cleaned up logging:** removed passwords, login tokens and patient details from the frontend and backend logs.
 - **Made the backend address configurable:** the frontend reads it from `VITE_API_BASE_URL` instead of a fixed address.
 - **Added a local setup:** one command starts MongoDB, the backend and the website, and adds sample doctors on the first run.
@@ -89,7 +90,6 @@ local-dev/     Script that runs everything locally
 
 ## Known limitations
 
-- Payment verification does not yet check that the payment belongs to the appointment being marked as paid.
 - There are no automated tests or admin panel yet.
 
 ## Credits
