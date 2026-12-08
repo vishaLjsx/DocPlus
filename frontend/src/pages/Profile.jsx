@@ -178,11 +178,9 @@ function Profile() {
         bloodGroup: userData.bloodGroup || '',
       };
 
-      console.log("Saving patient profile with data:", payload);
       const patientResponse = await axios.post(`${API_BASE_URL}/api/patients`, payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      console.log("Patient profile save response:", patientResponse.data);
 
       // Update User if name or email changed
       const userResponse = await axios.get(`${API_BASE_URL}/api/auth/me`, {
@@ -195,14 +193,13 @@ function Profile() {
           { name: userData.name, email: userData.email },
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        console.log("User details updated:", { name: userData.name, email: userData.email });
       }
 
       setSuccessMessage("Profile saved successfully!");
       setIsEdit(false);
       await fetchPatientProfile(token);
     } catch (err) {
-      console.error("Error saving profile:", err.response?.data || err);
+      console.error("Error saving profile:", err.message);
       const errorMessage =
         err.response?.data?.message ||
         err.response?.data?.error ||

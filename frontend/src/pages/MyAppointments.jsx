@@ -23,7 +23,6 @@ function MyAppointments() {
       const response = await axios.get(`${API_BASE_URL}/api/appointments/my-appointments`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      console.log("Appointments API Response:", response.data);
       const data = Array.isArray(response.data) ? response.data : [];
       setAppointments(data);
     } catch (err) {

@@ -7,7 +7,6 @@ const createPatient = async (req, res) => {
     const { name, email, phone, address, gender, dob, bloodGroup } = req.body
 
     console.log("Creating/updating patient for userId:", userId)
-    console.log("Request body:", req.body)
 
     let patient = await Patient.findOne({ user: userId })
 

@@ -123,7 +123,7 @@ router.post("/", auth, async (req, res) => {
   try {
     const { doctorId, date, time, reason } = req.body
 
-    console.log("Creating appointment:", { doctorId, date, time, reason })
+    console.log("Creating appointment:", { doctorId, date, time })
 
     // Find patient profile
     const patient = await Patient.findOne({ user: req.user._id });

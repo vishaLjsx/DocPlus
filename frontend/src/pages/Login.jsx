@@ -26,13 +26,11 @@ function Login() {
 
     try {
       const response = await axios.post(`${API_BASE_URL}/api/auth/login`, formData)
-      console.log("Login API Response:", response.data)
 
       // Store token and user data
       localStorage.setItem("token", response.data.token)
       localStorage.setItem("user", JSON.stringify(response.data.user))
 
-      console.log("Login successful:", response.data.user)
       navigate("/")
     } catch (err) {
       const errorMessage =
@@ -40,7 +38,7 @@ function Login() {
         err.message ||
         "Login failed. Please check your network or server configuration."
       setError(errorMessage)
-      console.error("Login error:", err.response?.data, err)
+      console.error("Login error:", err.message)
     } finally {
       setLoading(false)
     }

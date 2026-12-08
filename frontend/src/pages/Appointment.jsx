@@ -134,7 +134,7 @@ const Appointment = () => {
 
       console.log("Patient profile saved/updated")
 
-      const appointmentResponse = await axios.post(
+      await axios.post(
         `${API_BASE_URL}/api/appointments`,
         {
           doctorId: docId,
@@ -147,10 +147,9 @@ const Appointment = () => {
         },
       )
 
-      console.log("Appointment booked:", appointmentResponse.data)
       navigate("/my-appointments")
     } catch (err) {
-      console.error("Error booking appointment:", err)
+      console.error("Error booking appointment:", err.message)
       if (err.response?.data?.requiresProfile) {
         setError("Please complete your profile first before booking an appointment.")
         navigate("/profile")

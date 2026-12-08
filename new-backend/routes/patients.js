@@ -62,7 +62,6 @@ router.post('/', auth, async (req, res) => {
       });
     }
 
-    console.log('Saving patient profile with data:', patient);
     await patient.save();
 
     // Update User's profileId if not set

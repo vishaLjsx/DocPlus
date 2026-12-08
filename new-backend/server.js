@@ -22,15 +22,12 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }))
 
 app.use((req, res, next) => {
   console.log(`${new Date().toISOString()} - ${req.method} ${req.path}`)
-  if (req.body && Object.keys(req.body).length > 0) {
-    console.log("Request body:", JSON.stringify(req.body, null, 2))
-  }
   next()
 })
 
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ Connected to MongoDB at", process.env.MONGO_URI))
+  .then(() => console.log("✅ Connected to MongoDB"))
   .catch((err) => {
     console.error("❌ MongoDB connection error:", err)
     process.exit(1)

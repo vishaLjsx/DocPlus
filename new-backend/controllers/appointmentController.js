@@ -16,7 +16,7 @@ exports.createAppointment = async (req, res) => {
     const { userId } = req.user
     const { doctorId, date, time, reason } = req.body
 
-    console.log("Creating appointment for userId:", userId, "with data:", req.body)
+    console.log("Creating appointment for userId:", userId)
 
     // Validate required fields
     if (!doctorId || !date || !time) {

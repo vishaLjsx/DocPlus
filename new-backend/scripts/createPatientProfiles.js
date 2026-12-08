@@ -8,7 +8,7 @@ dotenv.config();
 async function createPatientProfiles() {
   try {
     await mongoose.connect(process.env.MONGO_URI);
-    console.log('Connected to MongoDB', process.env.MONGO_URI);
+    console.log('Connected to MongoDB');
     const users = await User.find({ role: 'patient' });
     for (const user of users) {
       const existingPatient = await Patient.findOne({ user: user._id });

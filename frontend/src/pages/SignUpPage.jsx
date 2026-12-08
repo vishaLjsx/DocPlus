@@ -55,7 +55,6 @@ function SignUpPage() {
     }
 
     try {
-      console.log("Registering user with data:", formData)
       const response = await axios.post(`${API_BASE_URL}/api/auth/register`, {
         name: formData.name,
         email: formData.email,
@@ -63,7 +62,6 @@ function SignUpPage() {
         role: "patient",
       })
 
-      console.log("Registration response:", response.data)
 
       // Validate response
       if (!response.data.token || !response.data.user) {
@@ -74,10 +72,9 @@ function SignUpPage() {
       localStorage.setItem("token", response.data.token)
       localStorage.setItem("user", JSON.stringify(response.data.user))
 
-      console.log("Registration successful:", response.data.user)
       navigate("/profile") // Redirect to profile to complete setup
     } catch (err) {
-      console.error("Registration error:", err)
+      console.error("Registration error:", err.message)
       const errorMessage =
         err.response?.data?.message ||
         (err.response?.status === 400
