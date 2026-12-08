@@ -233,10 +233,15 @@ router.put("/cancel/:id", auth, async (req, res) => {
   }
 })
 
-// Get all appointments (admin)
+// Get the logged-in patient's appointments. There is no admin role, so nobody can list everyone's.
 router.get("/", auth, async (req, res) => {
   try {
-    const appointments = await Appointment.find()
+    const patient = await Patient.findOne({ user: req.user._id })
+    if (!patient) {
+      return res.status(404).json({ message: "Patient profile not found" })
+    }
+
+    const appointments = await Appointment.find({ patientId: patient._id })
       .populate("doctorId", "name speciality")
       .populate("patientId", "name email")
       .sort({ date: -1 })
@@ -250,9 +255,13 @@ router.get("/", auth, async (req, res) => {
 // Get appointment by ID - MUST be LAST among GET routes
 router.get("/:id", auth, async (req, res) => {
   try {
-    const appointment = await Appointment.findById(req.params.id)
-      .populate("doctorId", "name speciality image degree experience fees")
-      .populate("patientId", "name email phone")
+    // Only look among the patient's own appointments, so other IDs are simply "not found"
+    const patient = await Patient.findOne({ user: req.user._id })
+    const appointment =
+      patient &&
+      (await Appointment.findOne({ _id: req.params.id, patientId: patient._id })
+        .populate("doctorId", "name speciality image degree experience fees")
+        .populate("patientId", "name email phone"))
 
     if (!appointment) {
       return res.status(404).json({ message: "Appointment not found" })
