@@ -2,10 +2,6 @@
 
 A doctor appointment booking website. Patients find a doctor by speciality, book a time slot, and pay online with Razorpay.
 
-Based on [vinit-solanki/DocPlus](https://github.com/vinit-solanki/DocPlus). The original app is their work. My changes are listed below.
-
-## What I changed
-
 - **Protected patient data:** any logged-in user could list every appointment or open one by its ID. Both routes now return only the patient's own appointments.
 - **Secured payments:** each appointment is now tied to its own Razorpay order, so a payment can't be reused for another appointment or confirmed by another patient.
 - **Cleaned up logging:** removed passwords, login tokens and patient details from the frontend and backend logs.
