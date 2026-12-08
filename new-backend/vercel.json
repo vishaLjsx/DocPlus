@@ -1,0 +1,34 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "server.js",
+            "use": "@vercel/node",
+            "config": {
+              "includeFiles": ["routes/**", "models/**", "middleware/**"]
+            }
+        }
+    ],
+    "routes": [
+        {
+            "src": "/api/(.*)",
+            "dest": "server.js"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "server.js"
+        }
+    ],
+    "env": {
+        "NODE_ENV": "production",
+        "PORT": "3000",
+        "MONGO_URI": "your_mongo_uri",
+        "RAZORPAY_KEY_ID":"your_razorpay_key_id", 
+        "RAZORPAY_KEY_SECRET":"your_razorpay_key_secret", 
+        "RAZORPAY_WEBHOOK_SECRET":"your_webhook_secret",
+        "VITE_ALLOWED_DOMAINS":"gmail.com,ves.ac.in",
+        "VITE_APP_URL":"http://localhost:5173",
+        "JWT_SECRET":"your_secret_key",
+        "VITE_BACKEND_URL" : "https://docplus-backend-ruby.vercel.app/"
+    }
+}
